@@ -1,0 +1,12 @@
+{
+  "testCredentials": {
+    "adminUser": {
+      "email": "admin@example.com",
+      "password": "adminpass123"
+    },
+    "regularUser": {
+      "email": "user@example.com",
+      "password": "userpass123"
+    }
+  }
+}
