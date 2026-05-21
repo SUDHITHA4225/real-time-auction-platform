@@ -1,3 +1,5 @@
+import type { NextApiRequest } from 'next';
+import type { NextApiRequest } from 'next';
 import auctionsHandler from '../../pages/api/auctions/index';
 import pool from '../../lib/db';
 import { createMockRequest, createMockResponse } from '../utils/apiMocks';
@@ -34,7 +36,7 @@ describe('GET /api/auctions', () => {
     const req = createMockRequest({ method: 'GET' });
     const res = createMockResponse();
 
-    await auctionsHandler(req as any, res);
+    await auctionsHandler(req as unknown as NextApiRequest, res);
 
     expect(res.status).toHaveBeenCalledWith(200);
     expect(res.json).toHaveBeenCalled();

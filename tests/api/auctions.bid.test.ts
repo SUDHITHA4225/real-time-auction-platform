@@ -1,3 +1,4 @@
+import type { NextApiRequest } from 'next';
 import bidHandler from '../../pages/api/auctions/[id]/bid';
 import pool from '../../lib/db';
 import { unstable_getServerSession } from 'next-auth/next';

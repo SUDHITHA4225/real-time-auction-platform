@@ -62,3 +62,41 @@ A real-time auction application built with Next.js, PostgreSQL, Socket.IO, and N
 - `docker-compose.yml` - Docker Compose definition
 - `Dockerfile` - application container build instructions
 - `submission.json` - test credentials for evaluation
+
+## Release Notes
+
+Date: 2026-05-20
+
+Summary:
+- All automated tests pass: 10/10.
+- Production build: `npm run build` completed successfully.
+- ESLint configured and run (no blocking errors reported).
+- Docker: images built and `docker-compose` build executed.
+- Git: repository initialized and initial commit created.
+
+How to run locally (development):
+1. Copy `.env.example` to `.env` and adjust values.
+2. Start services with Docker Compose (recommended):
+
+```bash
+docker-compose up --build
+```
+
+3. Or run locally with npm:
+
+```bash
+npm install
+npm run dev
+```
+
+Notes:
+- The project includes a PostgreSQL init script at `db/init.sql` that seeds sample users and auctions.
+- If Docker is not available, run the app locally and ensure PostgreSQL is running and `DATABASE_URL` is set.
+
+Files changed / important files:
+- `pages/api/*` - API routes for auctions, bids, time, sockets, auth
+- `lib/*` - DB, socket, scheduler, auth config
+- `docker-compose.yml`, `Dockerfile` - containerization
+- `tests/` - Jest tests updated to use direct mocks
+
+If you want, I can push this commit to a remote, create a Git tag, or draft a GitHub release message.

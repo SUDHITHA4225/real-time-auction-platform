@@ -40,8 +40,8 @@ export default function Home() {
           ) : (
             <>
               <button onClick={() => signIn()}>Sign in</button>
-              <Link href="/register">
-                <a className="button">Register</a>
+              <Link href="/register" className="button">
+                Register
               </Link>
             </>
           )}
@@ -62,8 +62,8 @@ export default function Home() {
                   <h3>{auction.title}</h3>
                   <p>Current price: ${auction.current_price}</p>
                   <p>Ends at: {new Date(auction.end_time).toLocaleString()}</p>
-                  <Link href={`/auctions/${auction.id}`}>
-                    <a className="button">View Auction</a>
+                  <Link href={`/auctions/${auction.id}`} className="button">
+                    View Auction
                   </Link>
                 </article>
               ))}

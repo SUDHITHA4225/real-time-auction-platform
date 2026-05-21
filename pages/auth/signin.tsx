@@ -51,7 +51,7 @@ export default function SignInPage() {
           </form>
           {error && <p className="message error">{error}</p>}
           <p>
-            Don&apos;t have an account? <Link href="/register"><a>Register</a></Link>
+            Don&apos;t have an account? <Link href="/register">Register</Link>
           </p>
         </div>
       </main>

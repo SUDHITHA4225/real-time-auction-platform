@@ -1,3 +1,5 @@
+import type { NextApiRequest } from 'next';
+import type { NextApiRequest } from 'next';
 import auctionHandler from '../../pages/api/auctions/[id]';
 import pool from '../../lib/db';
 import { createMockRequest, createMockResponse } from '../utils/apiMocks';

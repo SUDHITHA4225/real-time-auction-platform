@@ -1,8 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/router';
 import { useSession } from 'next-auth/react';
-import type { Socket } from 'socket.io-client';
 import Link from 'next/link';
+
+type SocketClient = {
+  on: (event: string, listener: (...args: unknown[]) => void) => void;
+  emit: (event: string, ...args: unknown[]) => void;
+  disconnect: () => void;
+};
 
 type Bid = {
   id: number;
@@ -41,7 +46,7 @@ export default function AuctionPage() {
   const [timeOffset, setTimeOffset] = useState(0);
   const [countdown, setCountdown] = useState('');
   const [connected, setConnected] = useState(false);
-  const socketRef = useRef<any>(null);
+  const socketRef = useRef<SocketClient | null>(null);
 
   const auctionId = useMemo(() => (typeof id === 'string' ? Number(id) : NaN), [id]);
 
@@ -71,7 +76,7 @@ export default function AuctionPage() {
   useEffect(() => {
     if (!auctionId || Number.isNaN(auctionId)) return;
 
-    let socket: any = null;
+    let socket: SocketClient | null = null;
 
     async function connectSocket() {
       const { io } = await import('socket.io-client');
@@ -83,7 +88,13 @@ export default function AuctionPage() {
         socket?.emit('join-auction', auctionId);
       });
 
-      socket.on('bid:new', (payload: any) => {
+      socket.on('bid:new', (payload: unknown) => {
+        const payloadData = payload as {
+          id: number;
+          amount: string;
+          created_at: string;
+          end_time?: string;
+        };
         setAuction((current) => {
           if (!current) return current;
           const nextBids = [
@@ -162,7 +173,7 @@ export default function AuctionPage() {
           <p>Live bidding and synchronized countdown.</p>
         </div>
         <div className="top-actions">
-          <Link href="/"><a className="button">Back to listings</a></Link>
+          <Link href="/" className="button">Back to listings</Link>
         </div>
       </header>
 
@@ -205,8 +216,8 @@ export default function AuctionPage() {
               ) : (
                 <div>
                   <p>Please sign in to place a bid.</p>
-                  <Link href="/auth/signin">
-                    <a className="button">Sign in</a>
+                  <Link href="/auth/signin" className="button">
+                    Sign in
                   </Link>
                 </div>
               )}

@@ -53,7 +53,7 @@ export default function RegisterPage() {
 
           {message && <p className="message">{message}</p>}
           <p>
-            Already have an account? <Link href="/auth/signin"><a>Sign in</a></Link>
+            Already have an account? <Link href="/auth/signin">Sign in</Link>
           </p>
         </div>
       </main>

@@ -4,6 +4,16 @@ import { Server as IOServer } from 'socket.io';
 import { setSocketServer } from '../../lib/socket';
 import { startAuctionScheduler } from '../../lib/auction-scheduler';
 
+type SocketServerWithIo = HTTPServer & {
+  io?: unknown;
+};
+
+type NextApiResponseWithServer = NextApiResponse & {
+  socket: {
+    server: SocketServerWithIo;
+  };
+};
+
 export const config = {
   api: {
     bodyParser: false,
@@ -11,8 +21,9 @@ export const config = {
 };
 
 export default function handler(req: NextApiRequest, res: NextApiResponse) {
-  if (!(((res as any).socket.server) as any).io) {
-    const httpServer = ((res as any).socket.server) as unknown as HTTPServer;
+  const resWithServer = res as NextApiResponseWithServer;
+  if (!resWithServer.socket.server.io) {
+    const httpServer = resWithServer.socket.server;
     const io = new IOServer(httpServer, {
       path: '/api/socket',
       cors: {
@@ -29,7 +40,7 @@ export default function handler(req: NextApiRequest, res: NextApiResponse) {
 
     setSocketServer(io);
     startAuctionScheduler();
-    ((res as any).socket.server as any).io = io;
+    resWithServer.socket.server.io = io;
   }
 
   res.status(200).json({ message: 'Socket ready' });

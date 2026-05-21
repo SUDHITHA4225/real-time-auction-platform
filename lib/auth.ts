@@ -1,5 +1,6 @@
 import CredentialsProvider from 'next-auth/providers/credentials';
-import type { NextAuthOptions } from 'next-auth';
+import type { NextAuthOptions, Session } from 'next-auth';
+import type { JWT } from 'next-auth/jwt';
 import bcrypt from 'bcryptjs';
 import pool from './db';
 
@@ -41,17 +42,17 @@ export const authOptions: NextAuthOptions = {
     strategy: 'jwt',
   },
   callbacks: {
-    async jwt({ token, user }) {
+    async jwt({ token, user }: { token: ExtendedJWT; user?: AuthUser | null }) {
       if (user) {
-        token.id = (user as any).id;
-        token.role = (user as any).role;
+        token.id = user.id;
+        token.role = user.role;
       }
       return token;
     },
-    async session({ session, token }) {
+    async session({ session, token }: { session: Session; token: ExtendedJWT }) {
       if (session.user) {
-        session.user.id = token.id as number;
-        session.user.role = token.role as string;
+        session.user.id = token.id ?? session.user.id;
+        session.user.role = token.role ?? session.user.role;
       }
       return session;
     },
@@ -59,4 +60,16 @@ export const authOptions: NextAuthOptions = {
   pages: {
     signIn: '/auth/signin',
   },
+};
+
+type AuthUser = {
+  id: number;
+  role: string;
+  email?: string | null;
+  name?: string | null;
+};
+
+type ExtendedJWT = JWT & {
+  id?: number;
+  role?: string;
 };

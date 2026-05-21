@@ -1,3 +1,5 @@
+import type { NextApiRequest } from 'next';
+import type { NextApiRequest } from 'next';
 import registerHandler from '../../pages/api/auth/register';
 import pool from '../../lib/db';
 import { createMockRequest, createMockResponse } from '../utils/apiMocks';
@@ -23,7 +25,7 @@ describe('POST /api/auth/register', () => {
     });
     const res = createMockResponse();
 
-    await registerHandler(req as any, res);
+    await registerHandler(req as unknown as NextApiRequest, res);
 
     expect(res.status).toHaveBeenCalledWith(400);
     expect(res.json).toHaveBeenCalledWith({ message: 'Invalid request payload' });
@@ -38,7 +40,7 @@ describe('POST /api/auth/register', () => {
     });
     const res = createMockResponse();
 
-    await registerHandler(req as any, res);
+    await registerHandler(req as unknown as NextApiRequest, res);
 
     expect(res.status).toHaveBeenCalledWith(409);
     expect(res.json).toHaveBeenCalledWith({ message: 'Email already exists' });
@@ -55,7 +57,7 @@ describe('POST /api/auth/register', () => {
     });
     const res = createMockResponse();
 
-    await registerHandler(req as any, res);
+    await registerHandler(req as unknown as NextApiRequest, res);
 
     expect(res.status).toHaveBeenCalledWith(201);
     expect(res.json).toHaveBeenCalledWith({ id: 5, email: 'new@example.com' });

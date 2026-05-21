@@ -1,7 +1,5 @@
 import { NextApiRequest, NextApiResponse } from 'next';
 
-declare const jest: any;
-
 export function createMockRequest({
   method = 'GET',
   body = undefined,
